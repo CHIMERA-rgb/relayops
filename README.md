@@ -139,6 +139,10 @@ pnpm format:check
 
 ## Demo
 
+The following preview shows RelayOps delivery attempts, retry handling, and eventual successful webhook delivery.
+
+![RelayOps delivery attempts and successful webhook delivery](docs/assets/relayops-deliveries-demo.gif)
+
 The demo walkthrough covers:
 
 1. Authenticated event ingestion.
@@ -148,7 +152,7 @@ The demo walkthrough covers:
 5. Replay of failed deliveries.
 6. Preservation of delivery attempt history.
 
-See [docs/DEMO.md](docs/DEMO.md).
+See [docs/DEMO.md](docs/DEMO.md) for the full walkthrough.
 
 ## Security
 

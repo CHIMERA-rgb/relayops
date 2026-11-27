@@ -188,6 +188,23 @@ API keyler oluşturulduklarında yalnızca bir kez gösterilir. Güvenli şekild
 - Endpoint secret şifrelemesi tek bir anahtar üzerinden yürütülür; otomatik key rotation desteklenmez.
 - Kimliği doğrulanmış tenant istekleri için rate limit sabit 120 istek/dakika olarak uygulanır; yapılandırılabilir değildir.
 
+## Demo
+
+Aşağıdaki önizleme, RelayOps teslimat denemelerini, başarısız istekler sonrasındaki yeniden denemeleri ve başarılı webhook teslimatını gösterir.
+
+![RelayOps teslimat denemeleri ve başarılı webhook teslimatı](docs/assets/relayops-deliveries-demo.gif)
+
+Demo akışı şu senaryoları kapsar:
+
+1. Kimlik doğrulamalı event gönderimi.
+2. Başarılı webhook teslimatı.
+3. HTTP 500 yanıtları sonrasında yeniden deneme.
+4. Dead Letter Queue (DLQ) durumuna geçiş.
+5. Başarısız teslimatların yeniden oynatılması (replay).
+6. Önceki teslimat denemelerinin geçmişinin korunması.
+
+Tüm adımlar için [Türkçe Demo Rehberi](docs/DEMO.tr.md) dosyasına bakabilirsiniz.
+
 ## Proje durumu
 
 RelayOps; event ingestion, asenkron webhook teslimatı, retry, DLQ, replay, tenant izolasyonu ve imzalı teslimat akışlarını kapsayan çalışan bir projedir.
