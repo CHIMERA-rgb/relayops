@@ -205,6 +205,8 @@ Demo akışı şu senaryoları kapsar:
 
 Tüm adımlar için [Türkçe Demo Rehberi](docs/DEMO.tr.md) dosyasına bakabilirsiniz.
 
+[Tam ürün demosunu izle](https://github.com/CHIMERA-rgb/relayops/releases/tag/demo-2026-11-27)
+
 ## Proje durumu
 
 RelayOps; event ingestion, asenkron webhook teslimatı, retry, DLQ, replay, tenant izolasyonu ve imzalı teslimat akışlarını kapsayan çalışan bir projedir.

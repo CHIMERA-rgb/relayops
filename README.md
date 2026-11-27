@@ -154,6 +154,8 @@ The demo walkthrough covers:
 
 See [docs/DEMO.md](docs/DEMO.md) for the full walkthrough.
 
+[Watch the full product demo](https://github.com/CHIMERA-rgb/relayops/releases/tag/demo-2026-11-27)
+
 ## Security
 
 - Tenant-scoped API resource access.
