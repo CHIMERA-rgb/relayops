@@ -110,7 +110,8 @@ export function DocumentationView({
 }) {
   const { t } = useI18n();
   const [activeSection, setActiveSection] = useState(activeAnchor ?? "");
-  const [previousActiveAnchor, setPreviousActiveAnchor] = useState(activeAnchor);
+  const [previousActiveAnchor, setPreviousActiveAnchor] =
+    useState(activeAnchor);
 
   if (activeAnchor !== previousActiveAnchor) {
     setPreviousActiveAnchor(activeAnchor);
