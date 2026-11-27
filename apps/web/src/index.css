@@ -1,0 +1,10 @@
+@import "./styles/01-core.css";
+@import "./styles/02-endpoints.css";
+@import "./styles/03-events.css";
+@import "./styles/04-deliveries.css";
+@import "./styles/05-dashboard.css";
+@import "./styles/06-documentation.css";
+@import "./styles/07-settings.css";
+@import "./styles/08-theme.css";
+@import "./styles/09-auth.css";
+@import "./styles/10-page-help.css";

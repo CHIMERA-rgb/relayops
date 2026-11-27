@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: relayops-clean-copy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: relayops
+      POSTGRES_USER: relayops
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-relayops_local_dev}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - relayops_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relayops -d relayops"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  relayops_postgres_data:

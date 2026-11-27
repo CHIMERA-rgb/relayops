@@ -1,0 +1,488 @@
+/* -------------------------------------------------------------------------- */
+/* Deliveries                                                                  */
+/* -------------------------------------------------------------------------- */
+
+.delivery-toolbar {
+  display: flex;
+  align-items: end;
+  gap: 14px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.delivery-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 190px;
+}
+
+.delivery-filter select {
+  min-height: 38px;
+  padding: 0 34px 0 11px;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font: inherit;
+}
+
+.delivery-table td {
+  vertical-align: middle;
+}
+
+.delivery-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 120px;
+}
+
+.delivery-primary strong {
+  font-size: 13.9px;
+  font-weight: 600;
+}
+
+.delivery-primary span,
+.delivery-primary code {
+  max-width: 220px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11.8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delivery-attempt-count {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.delivery-status-pending {
+  color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.delivery-status-processing {
+  color: var(--info);
+  background: var(--info-soft);
+}
+
+.delivery-status-succeeded,
+.attempt-status-succeeded {
+  color: var(--success);
+  background: var(--success-soft);
+}
+
+.delivery-status-dead_letter,
+.attempt-status-failed {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.attempt-status-started {
+  color: var(--info);
+  background: var(--info-soft);
+}
+
+/* Delivery detail */
+
+.delivery-detail-modal {
+  width: min(100%, 850px);
+  max-height: min(90vh, 900px);
+  overflow-y: auto;
+}
+
+.delivery-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.delivery-detail-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.delivery-detail-heading h3 {
+  margin: var(--space-3) 0 5px;
+  font-size: 19.3px;
+}
+
+.delivery-detail-heading > div:first-child > code {
+  color: var(--text-muted);
+  font-size: 11.8px;
+  overflow-wrap: anywhere;
+}
+
+.delivery-detail-attempts {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: right;
+}
+
+.delivery-detail-attempts span,
+.delivery-info-card > span {
+  color: var(--text-muted);
+  font-size: 10.7px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.delivery-detail-attempts strong {
+  font-size: 21.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.delivery-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.delivery-info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.delivery-info-card strong {
+  font-size: 13.9px;
+}
+
+.delivery-info-card small {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.delivery-info-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  color: var(--accent);
+  font-size: 11.8px;
+  overflow-wrap: anywhere;
+}
+
+.delivery-error-card {
+  padding: 15px;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  background: var(--danger-soft);
+}
+
+.delivery-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.delivery-section-title h3 {
+  margin: 0;
+  font-size: 13.9px;
+  font-weight: 650;
+}
+
+.delivery-section-title .count-label {
+  margin-left: auto;
+}
+
+.delivery-error-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.delivery-error-meta span,
+.delivery-error-meta code {
+  padding: var(--space-1) 7px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-overlay);
+  font-size: 11.8px;
+}
+
+.delivery-error-card p {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 12.8px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.delivery-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.delivery-json {
+  max-height: 280px;
+  margin: 0;
+  padding: 14px;
+  overflow: auto;
+  color: var(--text-primary);
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font:
+    11.8px/1.65 "JetBrains Mono",
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.delivery-no-attempts {
+  padding: 18px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 12.8px;
+  text-align: center;
+}
+
+.attempt-table {
+  min-width: 680px;
+}
+
+.attempt-error {
+  display: block;
+  max-width: 150px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11.8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .delivery-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .delivery-filter {
+    width: 100%;
+  }
+
+  .delivery-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .delivery-detail-heading {
+    flex-direction: column;
+  }
+
+  .delivery-detail-attempts {
+    text-align: left;
+  }
+
+  .delivery-detail-modal {
+    max-height: 94vh;
+    padding: 18px;
+  }
+}
+.replay-action {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 7px;
+  margin-right: auto;
+}
+
+.replay-action > small {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}
+
+.replay-action .form-error {
+  max-width: 320px;
+}
+
+/* Copy controls inside delivery details */
+.app-shell .delivery-detail-heading .copyable-value > code {
+  color: var(--text-muted);
+  font-size: 11.8px;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .delivery-detail-heading .copyable-value,
+.app-shell .delivery-info-card .copyable-value,
+.app-shell .delivery-error-card .copyable-value,
+.app-shell .attempt-table .copyable-value {
+  flex-wrap: wrap;
+}
+
+.app-shell .delivery-info-card .copyable-value {
+  width: 100%;
+}
+
+.app-shell .delivery-info-card .copyable-value > a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .delivery-error-card .copyable-value {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 12.8px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .delivery-error-card .copyable-value > span {
+  min-width: 0;
+}
+
+.app-shell .delivery-payload-copy {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Delivery detail copy alignment */
+.app-shell .delivery-detail-modal .delivery-error-meta {
+  align-items: center;
+  gap: 8px;
+}
+
+.app-shell .delivery-detail-modal .delivery-error-meta > .copyable-value {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.app-shell
+  .delivery-detail-modal
+  .delivery-error-meta
+  > .delivery-error-status
+  > span,
+.app-shell
+  .delivery-detail-modal
+  .delivery-error-meta
+  > .copyable-value
+  > code {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 10.7px;
+}
+
+.app-shell .delivery-detail-modal .delivery-error-card > .copyable-value {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.app-shell
+  .delivery-detail-modal
+  .delivery-error-card
+  > .copyable-value
+  > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.app-shell .delivery-detail-modal .copy-control {
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+}
+
+.app-shell .delivery-detail-modal .copy-button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 5px;
+  color: var(--text-muted);
+}
+
+.app-shell .delivery-detail-modal .copy-button:hover {
+  color: var(--text-primary);
+  background: var(--surface-raised);
+  border-color: var(--border);
+}
+
+.app-shell .delivery-detail-modal .copy-feedback {
+  max-width: 120px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 10px;
+}
+
+.app-shell .delivery-detail-modal .attempt-table .copyable-value {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: 100%;
+}
+
+.app-shell .delivery-detail-modal .attempt-table .attempt-error {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 150px;
+}
+
+.app-shell .delivery-detail-modal .attempt-table .copy-control {
+  flex: 0 0 auto;
+}
+
+.app-shell .delivery-detail-modal .delivery-payload-copy {
+  margin-bottom: 4px;
+}
+
+/* Header-level HTTP copy action */
+.app-shell
+  .delivery-detail-modal
+  .delivery-error-card
+  .delivery-section-title
+  .copy-button {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 3px;
+  color: var(--text-muted);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.app-shell
+  .delivery-detail-modal
+  .delivery-error-card
+  .delivery-section-title
+  .copy-button:hover {
+  color: var(--text-primary);
+  border: 0;
+  background: transparent;
+}
+
+.app-shell
+  .delivery-detail-modal
+  .delivery-error-card
+  .delivery-section-title
+  .copy-control {
+  flex: 0 0 auto;
+  margin-left: 2px;
+}

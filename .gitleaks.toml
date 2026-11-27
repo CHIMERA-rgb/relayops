@@ -1,0 +1,21 @@
+[[allowlists]]
+description = "UUID-shaped lease token used only as test fixture"
+condition = "AND"
+paths = [
+  '''^apps/api/src/app[.]test[.]ts$''',
+]
+regexTarget = "line"
+regexes = [
+  '''leaseToken: "[0-9a-f-]{36}"''',
+]
+
+[[allowlists]]
+description = "Documented API key placeholder, not a real credential"
+condition = "AND"
+paths = [
+  '''^apps/web/src/components/documentation-view[.]tsx$''',
+]
+regexTarget = "line"
+regexes = [
+  '''ro_live_your_api_key''',
+]

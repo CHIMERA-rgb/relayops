@@ -1,0 +1,30 @@
+{
+  "name": "@relayops/security",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/endpoint-secret.js",
+  "types": "./dist/endpoint-secret.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/endpoint-secret.d.ts",
+      "import": "./dist/endpoint-secret.js"
+    },
+    "./ip-address": {
+      "types": "./dist/ip-address.d.ts",
+      "import": "./dist/ip-address.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "ipaddr.js": "^2.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "vitest": "^3.2.7"
+  }
+}
